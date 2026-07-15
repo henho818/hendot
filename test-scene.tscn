@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bqv4oynd8scbg"]
+
+[ext_resource type="Script" uid="uid://fuo61snmjtiv" path="res://input/PlayerController.cs" id="1_8amj3"]
+[ext_resource type="Script" uid="uid://dtlbltrvjvq7v" path="res://util/TrackTargetFollow.cs" id="1_0411k"]
+[ext_resource type="Script" uid="uid://fk5vh4ot1rtg" path="res://physics/GravitiedNode3D.cs" id="2_c5pbs"]
+[ext_resource type="Script" uid="uid://8a4anf27qvjh" path="res://util/TrackTargetLookAt.cs" id="2_wn8ut"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hkptj"]
+points = PackedVector3Array(-0.5, -0.5, 0, -0.46202, -0.5, -0.191366, -0.433046, -0.75, 0, -0.46202, -0.5, 0.191269, -0.5, 0.5, 0, -0.353563, -0.5, -0.353563, -0.306186, -0.75, -0.306186, -0.400059, -0.75, -0.16572, -0.46202, 0.5, -0.191366, -0.400059, -0.75, 0.165623, -0.23101, -0.933046, -0.0957322, -0.25, -0.933046, 0, -0.23101, -0.933046, 0.0956343, -0.306186, -0.75, 0.306089, -0.353563, -0.5, 0.353465, -0.46202, 0.5, 0.191269, -0.433046, 0.75, 0, -0.191366, -0.5, -0.46202, -0.353563, 0.5, -0.353563, -0.16572, -0.75, -0.400059, -0.0957322, -0.933046, -0.23101, -0.176782, -0.933046, -0.176782, -0.400059, 0.75, -0.16572, -0.306186, 0.75, -0.306186, 0, -1, 0, -0.176782, -0.933046, 0.176684, -0.16572, -0.75, 0.399961, -0.191366, -0.5, 0.461922, -0.0957322, -0.933046, 0.230912, -0.353563, 0.5, 0.353465, -0.306186, 0.75, 0.306089, -0.400059, 0.75, 0.165623, -0.23101, 0.93285, 0.0956343, -0.25, 0.93285, 0, -0.23101, 0.93285, -0.0957322, 0, -0.5, -0.5, 0, -0.75, -0.433046, -0.191366, 0.5, -0.46202, 0, -0.933046, -0.25, -0.176782, 0.93285, -0.176782, -0.0957322, 0.93285, -0.23101, -0.16572, 0.75, -0.400059, 0.0956343, -0.933046, -0.23101, 0.176684, -0.933046, -0.176782, 0.230912, -0.933046, -0.0957322, 0.25, -0.933046, 0, 0.230912, -0.933046, 0.0956343, 0.176684, -0.933046, 0.176684, 0.0956343, -0.933046, 0.230912, 0, -0.933046, 0.25, 0, -0.75, 0.432948, 0, -0.5, 0.5, -0.191366, 0.5, 0.461922, -0.16572, 0.75, 0.399961, -0.0957322, 0.93285, 0.230912, -0.176782, 0.93285, 0.176684, 0, 1, 0, 0.191269, -0.5, -0.46202, 0, 0.5, -0.5, 0.165623, -0.75, -0.400059, 0, 0.75, -0.433046, 0, 0.93285, -0.25, 0.306089, -0.75, -0.306186, 0.399961, -0.75, -0.16572, 0.432948, -0.75, 0, 0.399961, -0.75, 0.165623, 0.306089, -0.75, 0.306089, 0.165623, -0.75, 0.399961, 0.191269, -0.5, 0.461922, 0, 0.5, 0.5, 0, 0.75, 0.432948, 0, 0.93285, 0.25, 0.25, 0.93285, 0, 0.230912, 0.93285, -0.0957322, 0.176684, 0.93285, -0.176782, 0.0956343, 0.93285, -0.23101, 0.0956343, 0.93285, 0.230912, 0.176684, 0.93285, 0.176684, 0.230912, 0.93285, 0.0956343, 0.353465, -0.5, -0.353563, 0.191269, 0.5, -0.46202, 0.165623, 0.75, -0.400059, 0.461922, -0.5, -0.191366, 0.5, -0.5, 0, 0.461922, -0.5, 0.191269, 0.353465, -0.5, 0.353465, 0.191269, 0.5, 0.461922, 0.165623, 0.75, 0.399961, 0.399961, 0.75, 0.165623, 0.432948, 0.75, 0, 0.399961, 0.75, -0.16572, 0.306089, 0.75, -0.306186, 0.306089, 0.75, 0.306089, 0.353465, 0.5, -0.353563, 0.461922, 0.5, -0.191366, 0.5, 0.5, 0, 0.461922, 0.5, 0.191269, 0.353465, 0.5, 0.353465)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_41buu"]
+radial_segments = 16
+rings = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u7ya5"]
+size = Vector3(100, 2, 100)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hkptj"]
+size = Vector2(100, 100)
+subdivide_width = 10
+subdivide_depth = 10
+
+[node name="Node3D" type="Node3D" unique_id=657747862]
+
+[node name="npc-root" type="Node3D" parent="." unique_id=1723326016]
+script = ExtResource("1_8amj3")
+
+[node name="npc" type="CharacterBody3D" parent="npc-root" unique_id=305269529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("2_c5pbs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="npc-root/npc" unique_id=2043965779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6130593, 0)
+shape = SubResource("ConvexPolygonShape3D_hkptj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="npc-root/npc" unique_id=1291499147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6130593, 0)
+mesh = SubResource("CapsuleMesh_41buu")
+
+[node name="terrain-root" type="Node3D" parent="." unique_id=1958242020]
+
+[node name="floor" type="StaticBody3D" parent="terrain-root" unique_id=97077009]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="terrain-root/floor" unique_id=956640070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_u7ya5")
+
+[node name="terrain" type="MeshInstance3D" parent="terrain-root/floor" unique_id=1343405453]
+mesh = SubResource("PlaneMesh_hkptj")
+skeleton = NodePath("../../..")
+
+[node name="camera-root" type="Node3D" parent="." unique_id=1441545440 node_paths=PackedStringArray("Target")]
+script = ExtResource("1_0411k")
+Target = NodePath("../npc-root/npc")
+Height = 3.5
+
+[node name="Camera3D" type="Camera3D" parent="camera-root" unique_id=1904590438 node_paths=PackedStringArray("Target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26242, 3.03863)
+current = true
+script = ExtResource("2_wn8ut")
+Target = NodePath("../../npc-root/npc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1322663640]
+transform = Transform3D(0.7412475, -0.5543073, -0.37854397, 0.6712318, 0.61212665, 0.4180296, 0, -0.5639542, 0.8258061, 0, 2.7902212, 4.111905)
+light_energy = 2.5
+shadow_enabled = true
